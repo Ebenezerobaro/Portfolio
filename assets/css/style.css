@@ -53,6 +53,8 @@ nav a:hover{color:var(--ink)}
 .project p{color:var(--muted);font-size:.97rem}
 .project .tools{margin-top:16px;font-size:.88rem;color:var(--accent);font-weight:600}
 .project .links{margin-top:16px;display:flex;gap:20px;font-size:.93rem;font-weight:600}
+.projects{display:flex;align-items:stretch;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.project{flex:0 0 min(460px,85%);scroll-snap-align:start}
 .timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px}
 .timeline>li{position:relative;padding:0 0 48px 32px}
 .timeline>li:last-child{padding-bottom:0}

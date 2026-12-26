@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nigeria Healthcare Data Analysis | Power BI dashboard, report and files</title>
+<meta name="description" content="An interactive three-page Power BI dashboard and written report analysing 4,999 Nigerian healthcare records with Excel, MySQL and Power BI. Download the dashboard file and the full report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--hdr:rgba(255,255,255,.92);--on:#fff;--bg:#fff;--surface:#f3f7f5;--ink:#16211c;--muted:#566860;--line:#dbe5e0;--accent:#0a6b45;--accent-dark:#07533a;--max:1080px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.015em;font-weight:700}
+h2{font-size:clamp(1.6rem,3vw,2rem);margin-bottom:16px}
+h3{font-size:1.1rem}
+p{max-width:66ch}
+section{padding:88px 0}
+section+section{border-top:1px solid var(--line)}
+.alt{background:var(--surface)}
+.intro{color:var(--muted);margin-bottom:32px}
+header.site{position:sticky;top:0;z-index:10;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{font-weight:700;text-decoration:none;letter-spacing:-.01em}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.hero{padding:96px 0 80px}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);max-width:20ch;margin-bottom:24px}
+.hero p.lead{color:var(--muted);font-size:1.12rem;margin-bottom:36px}
+.actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:6px;font-weight:600;font-size:.97rem;text-decoration:none;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on)}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--surface)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:64px;background:var(--bg)}
+.kpis div{padding:22px 20px;border-right:1px solid var(--line)}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpis span{color:var(--muted);font-size:.88rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;list-style:none;margin-top:8px}
+.steps li{border-top:2px solid var(--ink);padding-top:16px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--muted);font-size:.97rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:inherit;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.panel img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+.panel p{margin-top:16px;color:var(--muted);font-size:.97rem}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;list-style:none}
+.findings li{padding:28px 0;border-top:1px solid var(--line)}
+.findings b{display:block;font-size:2.1rem;line-height:1.1;letter-spacing:-.025em;color:var(--accent);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.findings strong{display:block;margin-bottom:4px}
+.findings span{color:var(--muted);font-size:.97rem}
+.note{margin-top:40px;padding:24px 28px;border-left:3px solid var(--accent);background:var(--surface);max-width:78ch}
+.note h3{margin-bottom:8px}
+.note p{color:var(--muted);font-size:.97rem}
+.files{list-style:none;border-top:1px solid var(--line);counter-reset:f}
+.files li{counter-increment:f;display:grid;grid-template-columns:40px 1fr auto;gap:8px 20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.files li::before{content:counter(f);font-weight:700;color:var(--accent);font-size:1.2rem}
+.files h3{margin-bottom:2px}
+.files p{color:var(--muted);font-size:.95rem}
+.files .meta{font-size:.85rem;margin-top:4px}
+.hint{margin-top:28px;color:var(--muted);font-size:.95rem}
+footer.site{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+footer.site .wrap{display:grid;gap:6px}
+footer.site strong{color:var(--ink)}
+@media (max-width:860px){
+ section{padding:64px 0}.hero{padding:56px 0 56px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .kpis div{border-bottom:1px solid var(--line)}
+ .kpis div:nth-child(2n){border-right:0}
+ .kpis div:last-child{grid-column:1/-1;border-bottom:0}
+ .steps,.findings{grid-template-columns:1fr;gap:28px}
+ .findings{gap:0}
+ .files li{grid-template-columns:32px 1fr}
+ .files li .btn{grid-column:2;justify-self:start}
+ nav li:not(:last-child):not(.keep){display:none}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--hdr:rgba(14,22,18,.92);--on:#0e1612;--bg:#0e1612;--surface:#142019;--ink:#e6efea;--muted:#9bb0a6;--line:#25362d;--accent:#5fd19a;--accent-dark:#86e0b4}}
+:root[data-theme="dark"]{color-scheme:dark;--hdr:rgba(14,22,18,.92);--on:#0e1612;--bg:#0e1612;--surface:#142019;--ink:#e6efea;--muted:#9bb0a6;--line:#25362d;--accent:#5fd19a;--accent-dark:#86e0b4}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site">
+ <div class="wrap">
+  <a class="brand" href="#top">Nigeria Healthcare Analysis</a>
+  <nav aria-label="Main"><ul>
+   <li><a href="#dashboard">Dashboard</a></li>
+   <li><a href="#findings">Findings</a></li>
+   <li><a href="#files">Files</a></li>
+   <li class="keep"><a href="index.html">Back to portfolio</a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+ <div class="wrap">
+  <h1>What a Nigerian healthcare dataset shows about patients, conditions and costs</h1>
+  <p class="lead">A three-page interactive Power BI dashboard and a written report built on 4,999 patient records. Excel was used for data checks, MySQL for the analysis and Power BI for the dashboard.</p>
+  <div class="actions">
+   <a class="btn primary" href="#files">Get the files</a>
+   <a class="btn ghost" href="#dashboard">View the dashboard</a>
+  </div>
+  <div class="kpis" role="list" aria-label="Dataset at a glance">
+   <div role="listitem"><b>4,999</b><span>Patient records</span></div>
+   <div role="listitem"><b>₦118.2M</b><span>Total consultation fees</span></div>
+   <div role="listitem"><b>₦23,645</b><span>Average consultation fee</span></div>
+   <div role="listitem"><b>84</b><span>Healthcare facilities</span></div>
+   <div role="listitem"><b>12</b><span>Locations</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="method" class="alt">
+ <div class="wrap">
+  <h2>How the analysis was done</h2>
+  <p class="intro">The tools were used in sequence, each for the job it does best.</p>
+  <ol class="steps">
+   <li><h3>Excel: inspect and check</h3><p>Reviewed the CSV file’s structure and formats, and checked for duplicate records, empty columns and unusual age and fee values.</p></li>
+   <li><h3>MySQL: query and aggregate</h3><p>Grouped and counted records by gender, age group, condition, medication, location and facility, and calculated fee totals and averages.</p></li>
+   <li><h3>Power BI: model and present</h3><p>Built DAX measures for the KPI cards and a three-page dashboard with slicers for state, zone, age group and gender.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="dashboard">
+ <div class="wrap">
+  <h2>The dashboard</h2>
+  <p class="intro">Three pages, each with its own filters. Switch between them below. To use the filters yourself, download the Power BI file.</p>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard pages">
+   <button role="tab" id="tab1" aria-controls="p1" aria-selected="true">Patient overview</button>
+   <button role="tab" id="tab2" aria-controls="p2" aria-selected="false">Conditions and treatment</button>
+   <button role="tab" id="tab3" aria-controls="p3" aria-selected="false">Consultation fees</button>
+  </div>
+
+  <div class="panel" id="p1" role="tabpanel" aria-labelledby="tab1">
+   <img src="images/health-overview.png" width="1800" height="1032" alt="Patient overview page of the dashboard: cards for 4,999 patients, ₦118,203,100 in total consultation fees, 84 facilities and 12 locations, with charts of patients by age group, gender, state and geopolitical zone.">
+   <p>Who are the patients, and where do they live? Patients above 60 are the largest age group, and records are spread fairly evenly across the 12 locations.</p>
+  </div>
+  <div class="panel" id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+   <img src="images/health-conditions.png" width="1800" height="1032" alt="Medical conditions and treatment page of the dashboard: patient counts by condition and gender, medication totals, conditions by geopolitical zone, and a matrix of conditions against medications." loading="lazy">
+   <p>Which conditions and medications are recorded most often? The matrix links each condition to its medications, for example sickle cell anaemia to folic acid and hydroxyurea.</p>
+  </div>
+  <div class="panel" id="p3" role="tabpanel" aria-labelledby="tab3" hidden>
+   <img src="images/health-fees.png" width="1800" height="1032" alt="Consultation fee analysis page of the dashboard: minimum, maximum, total and average fee cards, with average fees by age group, gender, facility, condition, state and geopolitical zone." loading="lazy">
+   <p>How do consultation fees compare across groups? Averages sit close together everywhere, so no single group stands out as much more expensive.</p>
+  </div>
+ </div>
+</section>
+
+<section id="findings" class="alt">
+ <div class="wrap">
+  <h2>What the dashboard shows</h2>
+  <p class="intro">Four findings from the data. The report explains each one in detail.</p>
+  <ul class="findings">
+   <li><b>1,411</b><strong>Patients above 60 are the largest age group.</strong><span>The 18 to 30 group is the smallest, with 749 records. The 0 to 17 group is second largest, with 1,049.</span></li>
+   <li><b>51.3%</b><strong>The gender split is close to even.</strong><span>Male records make up 51.31% and female records 48.69%, a gap of 131 records.</span></li>
+   <li><b>735</b><strong>Typhoid fever is the most recorded condition.</strong><span>Hypertension (725) and malaria (723) follow closely. Ciprofloxacin is the most recorded medication, also at 735.</span></li>
+   <li><b>₦22K to ₦25K</b><strong>Average fees vary only modestly by state.</strong><span>Oyo has the lowest displayed average, around ₦22,000. Kano and Lagos have the highest, around ₦25,000.</span></li>
+  </ul>
+  <div class="note">
+   <h3>Reading these results fairly</h3>
+   <p>The dataset covers 12 locations, so it is not a national picture of healthcare in Nigeria. The analysis is descriptive: it compares counts and averages but does not show causes, treatment effectiveness or how common a disease is in the wider population.</p>
+  </div>
+ </div>
+</section>
+
+<section id="files">
+ <div class="wrap">
+  <h2>Download the project files</h2>
+  <p class="intro">The dashboard file and the written report are free to download.</p>
+  <ol class="files">
+   <li>
+    <div><h3>Power BI dashboard</h3><p>The working file with all three pages and every slicer, ready to explore or edit.</p><p class="meta">Power BI (.pbix).</p></div>
+    <a class="btn primary" href="https://drive.google.com/file/d/1fNri2H-YFiAChzNFCKm0Gya5EDxbzwRT/view?usp=sharing" download>Download dashboard</a>
+   </li>
+   <li>
+    <div><h3>Written report</h3><p>The full method, every chart explained, with findings, recommendations and limitations.</p><p class="meta">Word (.docx).</p></div>
+    <a class="btn primary" href="https://drive.google.com/file/d/1RPJoguy9yuK3BBvC0EpxSJtyzYlRi_HY/view?usp=sharing" download>Download report</a>
+   </li>
+     <li>
+    <div><h3>Power BI dashboard PDF</h3><p>A static copy of the three dashboard pages, for viewing without Power BI.</p><p class="meta">PDF (.pdf).</p></div>
+    <a class="btn primary" href="https://drive.google.com/file/d/1vtWVFj9o68OY58VsWAX6kiMEICjjkLHm/view?usp=drive_link" download>Download PDF</a>
+   </li>
+     <li>
+    <div><h3>Raw Dataset</h3><p>The raw dataset as gotten from the source.</p><p class="meta">Original Dataset (.csv).</p></div>
+    <a class="btn primary" href="https://drive.google.com/file/d/1m5JMsjlx1kLpDGg2DN4YsMFrvezmMEQA/view?usp=sharing" download>Download File</a>
+   </li>
+   <li>
+    <div><h3>Source dataset</h3><p>The public dataset I analysed, “Nigeria Health Dataset - 5000 patients” by Comfort Ogunleke, on GitHub.</p><p class="meta">External link</p></div>
+    <a class="btn ghost" href="https://github.com/comforthogunleke20-cyber/Nigeria-health-dataset-5000" target="_blank" rel="noopener">View on GitHub</a>
+   </li>
+  </ol>
+  <p class="hint"><strong>Opening the dashboard file:</strong> the .pbix file needs Power BI Desktop, which is free and runs on Windows. The screenshots above show every page if you only want a quick look.</p>
+ </div>
+</section>
+
+</main>
+
+<footer class="site">
+ <div class="wrap">
+  <div><strong>Ebenezer Obaro</strong>, data analyst</div>
+  <div>Contact: <a href="mailto:iamobaroebenezer@gmail.com">iamobaroebenezer@gmail.com</a></div>
+  <div>Tools: Microsoft Excel, MySQL Workbench and Microsoft Power BI.</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var tabs=document.querySelectorAll('[role="tab"]');
+ function show(t){
+  tabs.forEach(function(b){
+   var on=b===t;
+   b.setAttribute('aria-selected',on);
+   document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+  });
+ }
+ tabs.forEach(function(b,i){
+  b.addEventListener('click',function(){show(b)});
+  b.addEventListener('keydown',function(e){
+   var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+   if(n!==null){var t=tabs[(n+tabs.length)%tabs.length];t.focus();show(t);}
+  });
+ });
+})();
+</script>
+</body>
+</html>
